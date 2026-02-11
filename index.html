@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>Test</title>
+
+  <!-- Instagram / Facebook preview -->
+  <meta property="og:title" content="Test">
+  <meta property="og:description" content="Test">
+  <meta property="og:type" content="website">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffd6e0, #fff0f5);
+      text-align: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    h1, h2, p {
+      color: #ff2f6d;
+    }
+
+    .container {
+      padding: 40px 20px;
+    }
+
+    button {
+      padding: 14px 26px;
+      font-size: 18px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    .yes {
+      background: #ff2f6d;
+      color: white;
+    }
+
+    .no {
+      background: #ccc;
+      position: absolute;
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 20px;
+      animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container" id="app"></div>
+
+<script>
+const app = document.getElementById("app");
+
+function hearts() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "♥️";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (3 + Math.random() * 2) + "s";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 5000);
+}
+setInterval(hearts, 300);
+
+function page1() {
+  app.innerHTML = `
+    <h1>Сайн уу? Гүнж ээ! ♥️</h1>
+    <button class="yes" onclick="page2()">Сайн ♥️</button>
+    <button class="yes" onclick="alert('За за 😤')">Муу ♥️</button>
+  `;
+}
+
+function page2() {
+  app.innerHTML = `
+    <h2>Надад нэг асуулт байна ♥️</h2>
+    <button class="yes" onclick="page3()">Сонсъё ♥️</button>
+  `;
+}
+
+function page3() {
+  app.innerHTML = `
+    <h2>Чи бэлэн үү? ♥️</h2>
+    <button class="yes" onclick="page4()">Бэлэн ♥️</button>
+  `;
+}
+
+function page4() {
+  app.innerHTML = `
+    <h2>Чи Энхтөгөлдөрийн Валентин болооч ♥️</h2>
+    <button class="yes" onclick="page5()">Тийм ♥️</button>
+    <button class="no" id="noBtn">Үгүй ☹️</button>
+  `;
+
+  const noBtn = document.getElementById("noBtn");
+  noBtn.onmouseover = () => {
+    noBtn.style.left = Math.random() * 80 + "vw";
+    noBtn.style.top = Math.random() * 80 + "vh";
+  };
+}
+
+function page5() {
+  app.innerHTML = `
+    <h1>Хайртай шүү ♥️</h1>
+    <p>Хайраа ♥️♥️♥️</p>
+  `;
+}
+
+page1();
+</script>
+
+</body>
+</html>
